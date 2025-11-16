@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesla Stock Investment Advisor</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.plot.ly/plotly-2.26.0.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="logo">
+                <h1>⚡ Tesla Stock Investment Advisor</h1>
+            </div>
+            <p class="tagline">Data-Driven Investment Decisions for Tesla (TSLA)</p>
+        </header>
+
+        <!-- Business Context Section -->
+        <section class="business-context">
+            <div class="context-card">
+                <h2>📊 What is this?</h2>
+                <p><strong>Purpose:</strong> This decision support tool helps retail and institutional investors make informed decisions about Tesla stock investments based on historical price data and statistical analysis.</p>
+                
+                <h3>🎯 Who is this for?</h3>
+                <ul>
+                    <li><strong>Retail Investors:</strong> Individual investors looking to buy, hold, or sell Tesla stock</li>
+                    <li><strong>Portfolio Managers:</strong> Financial advisors managing client portfolios</li>
+                    <li><strong>Day Traders:</strong> Active traders seeking short-term opportunities</li>
+                </ul>
+                
+                <h3>💡 What decisions does it support?</h3>
+                <ul>
+                    <li>Should I invest in Tesla stock now?</li>
+                    <li>What is my potential return and risk exposure?</li>
+                    <li>When should I buy or sell based on historical trends?</li>
+                    <li>How volatile is Tesla stock in my selected timeframe?</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Interactive Controls -->
+        <section class="controls-section">
+            <h2>🎛️ Configure Your Analysis</h2>
+            
+            <div class="controls-grid">
+                <!-- Date Range Selector -->
+                <div class="control-group">
+                    <label for="dateRange">📅 Analysis Period:</label>
+                    <select id="dateRange" class="control-input">
+                        <option value="30">Last 30 Days</option>
+                        <option value="60">Last 60 Days</option>
+                        <option value="90" selected>Last 90 Days</option>
+                        <option value="180">Last 6 Months</option>
+                        <option value="all">All Available Data</option>
+                    </select>
+                </div>
+
+                <!-- Investment Amount Slider -->
+                <div class="control-group">
+                    <label for="investmentAmount">💰 Investment Amount: $<span id="amountValue">10000</span></label>
+                    <input type="range" id="investmentAmount" min="1000" max="100000" step="1000" value="10000" class="slider">
+                </div>
+
+                <!-- Risk Tolerance -->
+                <div class="control-group">
+                    <label for="riskTolerance">⚠️ Risk Tolerance:</label>
+                    <select id="riskTolerance" class="control-input">
+                        <option value="conservative">Conservative (Low Risk)</option>
+                        <option value="moderate" selected>Moderate (Medium Risk)</option>
+                        <option value="aggressive">Aggressive (High Risk)</option>
+                    </select>
+                </div>
+
+                <!-- Chart Type Toggle -->
+                <div class="control-group">
+                    <label>📈 Chart Display:</label>
+                    <div class="toggle-buttons">
+                        <button class="toggle-btn active" data-chart="price">Price Trends</button>
+                        <button class="toggle-btn" data-chart="volume">Volume Analysis</button>
+                        <button class="toggle-btn" data-chart="volatility">Volatility</button>
+                    </div>
+                </div>
+            </div>
+
+            <button id="analyzeBtn" class="analyze-btn">🔍 Run Analysis</button>
+        </section>
+
+        <!-- Decision Recommendation Section -->
+        <section class="recommendation-section" id="recommendationSection" style="display: none;">
+            <h2>🎯 Investment Recommendation</h2>
+            <div class="recommendation-card" id="recommendationCard">
+                <div class="recommendation-header">
+                    <div class="recommendation-badge" id="recommendationBadge"></div>
+                    <h3 id="recommendationTitle"></h3>
+                </div>
+                <div class="risk-indicator">
+                    <span class="risk-label">Risk Level:</span>
+                    <span class="risk-badge" id="riskBadge"></span>
+                </div>
+                <p id="recommendationText" class="recommendation-description"></p>
+                <div class="actionable-insights">
+                    <h4>📋 Actionable Insights:</h4>
+                    <ul id="insightsList"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Dashboard -->
+        <section class="stats-section" id="statsSection" style="display: none;">
+            <h2>📊 Statistical Summary</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-value" id="currentPrice">-</div>
+                    <div class="stat-label">Current Price</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-value" id="avgPrice">-</div>
+                    <div class="stat-label">Average Price</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-value" id="priceChange">-</div>
+                    <div class="stat-label">Price Change</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-value" id="volatility">-</div>
+                    <div class="stat-label">Volatility (%)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📉</div>
+                    <div class="stat-value" id="minPrice">-</div>
+                    <div class="stat-label">Period Low</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📈</div>
+                    <div class="stat-value" id="maxPrice">-</div>
+                    <div class="stat-label">Period High</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visualization Section -->
+        <section class="visualization-section" id="visualizationSection" style="display: none;">
+            <h2>📈 Interactive Visualizations</h2>
+            
+            <!-- Main Chart -->
+            <div class="chart-container">
+                <div id="mainChart"></div>
+            </div>
+
+            <!-- Secondary Chart -->
+            <div class="chart-container">
+                <div id="secondaryChart"></div>
+            </div>
+
+            <!-- Probability Gauge -->
+            <div class="gauge-container">
+                <h3>Investment Confidence Score</h3>
+                <div id="confidenceGauge"></div>
+                <p class="gauge-description">Based on trend analysis, volatility, and historical performance</p>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>⚠️ Disclaimer: This tool is for educational purposes only. Always conduct your own research and consult with a financial advisor before making investment decisions.</p>
+            <p>Data Source: Historical Tesla Stock Prices | Last Updated: November 2025</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
